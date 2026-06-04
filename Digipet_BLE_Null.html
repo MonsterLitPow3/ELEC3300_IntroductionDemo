@@ -92,20 +92,24 @@
             padding: 16px;
             border-radius: 16px;
         }
-        .canvas-container {
-            background: white;
-            border-radius: 12px;
-            border: 2px solid #d1d1d6;
-            margin-bottom: 15px;
-            position: relative;
-        }
-        canvas {
-            display: block;
-            margin: 0 auto;
-            background: #fff;
-            border-radius: 10px;
-            cursor: crosshair;
-        }
+       .canvas-container {
+    background: white;
+    border-radius: 12px;
+    border: 2px solid #d1d1d6;
+    margin-bottom: 15px;
+    position: relative;
+    width: 100%;
+    padding: 6px; /* inner padding to prevent canvas touch container border */
+}
+canvas {
+    display: block;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 10px;
+    cursor: crosshair;
+    max-width: 100%; /* critical: restrict canvas not overflow parent */
+    height: auto;
+}
         .spotting-controls {
             display: flex;
             gap: 10px;
@@ -299,7 +303,7 @@
                 <button class="animal-btn" data-animal="🐼">🐼</button>
             </div>
             <div class="canvas-container">
-                <canvas id="pathCanvas" width="350" height="350" style="width:350px;height:350px"></canvas>
+                <canvas id="pathCanvas" width="350" height="350"></canvas>
             </div>
             <div class="spotting-controls">
                 <button class="clear-canvas-btn" onclick="clearCanvas()">🗑 Clear Path</button>
